@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar — pre-token protocols ranked by implied launch value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="mast">
+  <div class="wrap">
+    <p class="kicker">Token Radar · DefiLlama snapshot <span id="asof">—</span></p>
+    <h1>Which protocol without a token is worth farming next?</h1>
+    <p class="lede">Every protocol below records no token yet. Each is ranked by what its token
+    would be worth if it launched today — an implied value built only from this snapshot's
+    own figures — with the concrete steps to farm it. Nothing here promises a token or an airdrop.</p>
+    <dl class="stats">
+      <div><dt>Protocols in snapshot</dt><dd id="st-proto">—</dd></div>
+      <div><dt>Watchlist floor</dt><dd id="st-floor">—</dd></div>
+      <div><dt>Watchlist covered</dt><dd id="st-watch">—</dd></div>
+      <div><dt>Board rows</dt><dd id="st-rows">—</dd></div>
+      <div><dt>Early finds</dt><dd id="st-early">—</dd></div>
+    </dl>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="tabs" aria-label="Views">
+    <button type="button" data-tab="board" class="on">Pre-token board</button>
+    <button type="button" data-tab="live">Live tokens · for contrast</button>
+    <button type="button" data-tab="method">How the value is built</button>
+  </nav>
+  <section id="view-board">
+    <form class="controls" id="controls">
+      <label>Search <input id="q" type="search" placeholder="Name or slug" autocomplete="off"></label>
+      <label>Category <select id="cat"><option value="">All categories</option></select></label>
+      <label>Chain <select id="chain"><option value="">All chains</option></select></label>
+      <label>Sort <select id="sort">
+        <option value="implied">Implied value ↓</option>
+        <option value="tvl">TVL ↓</option>
+        <option value="growth">7-day growth ↓</option>
+        <option value="age">Longest with no token ↓</option>
+        <option value="name">Name A–Z</option>
+      </select></label>
+      <label class="check"><input id="watchonly" type="checkbox"> Watchlist only</label>
+    </form>
+    <p class="count" id="count"></p>
+    <div class="tablewrap"><table id="board">
+      <thead><tr>
+        <th>#</th><th>Protocol</th><th>Category</th><th>Chains</th>
+        <th class="num">TVL</th><th class="num">7d</th><th class="num">No token for</th>
+        <th class="num">Implied value</th>
+      </tr></thead>
+      <tbody></tbody>
+    </table></div>
+    <p class="hint">Click any row for its detail: the model's arithmetic, the farm plan, and what it would cost.</p>
+    <article id="detail" hidden></article>
+  </section>
+  <section id="view-live" hidden>
+    <p class="lede2">These protocols already have a token that trades, so the market — not this model —
+    sets their value. They are shown only so the board's pre-token rows can be checked against them.
+    No live-token protocol is ever ranked on the board.</p>
+    <div class="tablewrap"><table id="livetab">
+      <thead><tr><th>Protocol</th><th>Category</th><th class="num">TVL</th><th class="num">Market cap</th><th class="num">Mcap / TVL</th><th class="num">7d</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+  </section>
+  <section id="view-method" hidden>
+    <h2>How the value is built</h2>
+    <p><strong>Implied value = TVL × category multiple × growth × age × breadth.</strong></p>
+    <ol class="method">
+      <li><strong>Category multiple.</strong> Among the snapshot's own protocols whose token already trades,
+      the market pays a median market-cap-to-TVL ratio per category. Each category's median is shrunk toward
+      the global median (weight n ÷ (n + 4)) so a category with two traded tokens cannot set the price, then
+      clamped to 0.08–0.60. Categories with too few traded tokens use the global median, <span id="m-global">—</span>.</li>
+      <li><strong>Growth.</strong> Seven-day TVL change, clamped to −50%…+100%, moves the value by 0.6× the change:
+      a protocol growing 50% in a week is worth 30% more than the same TVL standing still.</li>
+      <li><strong>Age with no token.</strong> Days since DefiLlama first tracked the protocol, capped at 4 years:
+      0.85 for a brand-new listing, rising to 1.15. A protocol that has run for years with no token has more
+      pent-up launch value; unknown listing dates score a neutral 1.00.</li>
+      <li><strong>Breadth.</strong> 1.00 on one chain, +0.04 per extra chain up to 1.20: wider distribution is worth more.</li>
+    </ol>
+    <h2>What the board will and will not do</h2>
+    <ul class="method">
+      <li>It covers all 40 watchlist protocols, then adds the early pre-token finds below the $50M floor — never a
+      wrapped, staked or bridged product, an exchange, or a versioned pool of another protocol.</li>
+      <li>It says a protocol <em>records</em> no token, never that it has none: DefiLlama's record is not proof.</li>
+      <li>It never promises a token or an airdrop. Farm plans farm the protocol because it is used, with real
+      costs and times, and an exit plan in the last step.</li>
+      <li>Every number on this page is recomputed from the snapshot figures shown beside it; the code that does it
+      is in the page's own source, and the board's data file carries the same arithmetic.</li>
+    </ul>
+  </section>
+  <footer>
+    <p>Implied values are this entry's own claim, never make.fun's. Snapshot: DefiLlama protocols,
+    fetched <span id="ft-src">—</span>. Board generated by a deterministic program from that snapshot alone.</p>
+  </footer>
+</main>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
